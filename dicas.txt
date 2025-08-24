@@ -1,0 +1,29 @@
+
+Script ajuste TVBOX MXQPro
+
+descobrir dispositivos recem inseridos na TVBOX
+
+lsblk -fp
+
+
+# acessar o cartão no armbian
+sudo mkdir -p /mnt/usb
+sudo mount /dev/sdX1 /mnt/usb   # troque sdX1 pelo que aparecer no seu lsblk
+
+#instalar suporte exFat
+
+sudo apt update
+sudo apt install -y exfatprogs ntfs-3g
+
+#Usar os arquivos do cartão (ex.: /mnt/usb/mxqpro-auto.sh, /mnt/usb/wallpaper.jpg) e, ao final, desmontar:
+
+sudo umount /mnt/usb
+
+
+# Rodar o Script de instalação completo
+
+bash /media/$USER/NOME_DO_CARTAO/mxqpro-auto.sh
+# ou, se montou manualmente:
+sudo bash /mnt/usb/mxqpro-auto.sh
+
+
