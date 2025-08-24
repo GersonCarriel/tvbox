@@ -141,7 +141,7 @@ EOS
 
 # ---------- execução ----------
 step "Atualizando índices APT"
-apt-get update -y -qq >>"$LOG" 2>&1; ok "APT atualizado"
+# apt-get update -y -qq >>"$LOG" 2>&1; ok "APT atualizado"
 
 # Senhas root/user
 afrouxa_pwquality
